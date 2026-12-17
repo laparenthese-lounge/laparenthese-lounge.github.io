@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Menu de La Parenthèse</title>
-<meta name="claude:search" content="Carte du restaurant lounge La Parenthèse : entrées chaudes et froides, pâtes, riz, menu enfants, plats, grillades à la braise, desserts, mojitos et boissons, avec les prix en dinars. Fond noir chaud et titres dorés, onglets de catégories en haut et bouton pour réserver une table. Menu de restaurant, carte des plats.">
+<meta name="claude:search" content="Carte du restaurant lounge La Parenthèse : entrées chaudes et froides, pâtes, riz, menu enfants, plats, grillades à la braise, desserts, mojitos et boissons, avec les prix en dinars. Emplacements prévus pour les pizzas et la chicha. Fond noir chaud et titres dorés, onglets de catégories en haut et bouton pour réserver une table. Menu de restaurant, carte des plats.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>
@@ -15,8 +15,8 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{background:radial-gradient(ellipse 80% 40% at 50% 0,#2a1d14,transparent 70%),var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 .wrap{max-width:1000px;margin-inline:auto;padding-inline:max(5vw,16px)}
-header{text-align:center;padding-top:clamp(24px,4vw,44px)}
-header img{display:block;width:min(280px,66vw);height:auto;margin:0 auto}
+header{text-align:center;padding-top:clamp(8px,2vw,24px)}
+header img{display:block;width:min(240px,60vw);height:auto;margin:0 auto}
 header h1{font:400 clamp(34px,6vw,48px)/1.05 "DM Serif Display",Georgia,serif;color:var(--acc);margin:18px 0 6px}
 header p{margin:0;color:var(--soft)}
 .cta{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;margin-top:20px;border-radius:999px;background:linear-gradient(#e8bf7a,#c48d42);color:#1a110b;font-weight:600;font-size:16px;text-decoration:none}
@@ -40,14 +40,32 @@ li .p{flex:none;color:var(--acc);font-weight:600;font-variant-numeric:tabular-nu
 .note{font-size:14px;color:var(--soft);margin:10px 0 0}
 footer{text-align:center;padding:24px max(5vw,16px) 40px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 footer .cta{margin:0 0 14px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px;max-width:1180px;margin-inline:auto;padding-inline:max(5vw,16px)}
+.brand{font:400 24px/1 "DM Serif Display",Georgia,serif;color:var(--acc);text-decoration:none;white-space:nowrap}
+.tn{display:flex;align-items:center;gap:2px}
+.tn a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:var(--ink)}
+.tn a[aria-current]{color:var(--acc)}
+.tn .r{background:linear-gradient(#e8bf7a,#c48d42);color:#1a110b;padding:0 16px;margin-inline-start:6px}
+.tn .r[aria-current]{color:#1a110b}
+@media(max-width:520px){.tn .h{display:none}.brand{font-size:21px}}
+.soon{border:1.5px dashed var(--line);border-radius:18px;padding:22px;color:var(--soft);margin-top:14px}
+.soon b{color:var(--ink)}
 </style>
 </head>
 <body>
+<div class="top">
+  <a class="brand" href="../index.html">La Parenthèse</a>
+  <nav class="tn" aria-label="Menu principal">
+    <a class="h" href="../index.html">Accueil</a>
+    <a href="../menu/index.html" aria-current="page">La carte</a>
+    <a class="r" href="../reserver/index.html">Réserver</a>
+  </nav>
+</div>
 <header class="wrap">
   <a href="../index.html" aria-label="Accueil La Parenthèse"><img src="../logo.png" width="900" height="600" alt="La Parenthèse, restaurant lounge"></a>
   <h1>La carte</h1>
   <p>Prix en dinars algériens</p>
-  <a class="cta" href="../index.html">Réserver une table</a>
+  <a class="cta" href="../reserver/index.html">Réserver une table</a>
 </header>
 
 <nav aria-label="Catégories"><div class="wrap scroll" id="nav"></div></nav>
@@ -55,8 +73,8 @@ footer .cta{margin:0 0 14px}
 <main class="wrap" id="menu"></main>
 
 <footer>
-  <a class="cta" href="../index.html">Réserver une table</a>
-  <p>La Parenthèse, restaurant lounge · 05 56 62 67 06</p>
+  <a class="cta" href="../reserver/index.html">Réserver une table</a>
+  <p><a href="../index.html" style="color:inherit">La Parenthèse</a>, restaurant lounge · Hydra, Alger · 05 56 62 67 06</p>
 </footer>
 
 <script>
@@ -86,6 +104,7 @@ footer .cta{margin:0 0 14px}
         ["Burrata","1 600"],
         ["Bruschetta avocat saumon fumé","1 800"]]]
     ]},
+    {id:"pizzas", t:"Pizzas", soon:"La carte des pizzas arrive très bientôt."},
     {id:"pates", t:"Pâtes & riz", note:"Pâtes au choix : penne, spaghetti, linguine ou tagliatelle.", g:[
       ["Pâtes, selon la sauce", [
         ["Arrabbiata","900"],
@@ -176,7 +195,8 @@ footer .cta{margin:0 0 14px}
         ["Café au lait","500"],
         ["Cortado","550"],
         ["Cappuccino","600"]]]
-    ]}
+    ]},
+    {id:"chicha", t:"Chicha", soon:"La carte des chichas arrive très bientôt."}
   ];
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -187,7 +207,8 @@ footer .cta{margin:0 0 14px}
     <section id="${c.id}">
       <h2>${esc(c.t)}</h2>
       ${c.note ? `<p class="note">${esc(c.note)}</p>` : ""}
-      <div class="groups">${c.g.map(([h, items]) => `
+      ${c.soon ? `<p class="soon"><b>Bientôt disponible.</b> ${esc(c.soon)}</p>` : ""}
+      <div class="groups">${(c.g||[]).map(([h, items]) => `
         <div>
           <h3>${esc(h)}</h3>
           <ul>${items.map(([n, p, d]) => `
