@@ -123,6 +123,7 @@ dt{color:var(--soft)}dd{margin:0;font-weight:600}
       <div class="people" id="for" role="group" aria-labelledby="lf">
         <button type="button" aria-pressed="false">Repas</button>
         <button type="button" aria-pressed="false">Soirée</button>
+        <button type="button" aria-pressed="false">Match</button>
         <button type="button" aria-pressed="false" data-ev>Événement</button>
       </div>
       <div id="evBox" hidden style="margin-top:14px">
@@ -362,6 +363,7 @@ dt{color:var(--soft)}dd{margin:0;font-weight:600}
 
   // Arrivée depuis « Organiser mon événement »
   if (location.hash === "#evenement") fr.querySelector("[data-ev]").click();
+  if (location.hash === "#match") [...fr.querySelectorAll("button")].find(b => b.textContent === "Match")?.click();
   if (location.hash === "#soiree") [...fr.querySelectorAll("button")].find(b => b.textContent === "Soirée")?.click();
 }
 </script>
