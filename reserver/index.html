@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Réserver à La Parenthèse</title>
-<meta name="claude:search" content="Page de réservation de table pour le restaurant La Parenthèse. Le client choisit une date, un horaire, un nombre de personnes et s'il vient pour un repas, une chicha ou un événement (anniversaire, fiançailles, fête privée), puis envoie sa demande par WhatsApp avec un message déjà rédigé. Lien vers la carte du restaurant. En bas, boutons pour l'itinéraire, l'appel, WhatsApp et la carte, et les horaires. Ambiance lounge : fond noir chaud, logo et détails dorés. Formulaire de réservation restaurant, prise de rendez-vous.">
+<meta name="claude:search" content="Page de réservation de table pour le restaurant La Parenthèse. Le client choisit une date, un horaire, un nombre de personnes et s'il vient pour un repas, une soirée ou un événement (anniversaire, fiançailles, fête privée), puis envoie sa demande par WhatsApp avec un message déjà rédigé. Lien vers la carte du restaurant. En bas, boutons pour l'itinéraire, l'appel, WhatsApp et la carte, et les horaires. Ambiance lounge : fond noir chaud, logo et détails dorés. Formulaire de réservation restaurant, prise de rendez-vous.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>
@@ -83,7 +83,7 @@ dt{color:var(--soft)}dd{margin:0;font-weight:600}
 </div>
 <header>
   <h1><img src="../logo.png" width="900" height="600" alt="La Parenthèse, restaurant lounge"></h1>
-  <ul class="tags"><li>Restaurant</li><li>Chicha lounge</li><li>Événements</li></ul>
+  <ul class="tags"><li>Restaurant</li><li>Lounge</li><li>Événements</li></ul>
   <p>Réservez votre table ou votre événement en quelques secondes. Nous vous confirmons par WhatsApp.</p>
   <a class="menu-link" href="../menu/index.html">Voir la carte</a>
 </header>
@@ -122,8 +122,6 @@ dt{color:var(--soft)}dd{margin:0;font-weight:600}
       <label id="lf">Vous venez pour (facultatif)</label>
       <div class="people" id="for" role="group" aria-labelledby="lf">
         <button type="button" aria-pressed="false">Repas</button>
-        <button type="button" aria-pressed="false">Chicha</button>
-        <button type="button" aria-pressed="false">Repas et chicha</button>
         <button type="button" aria-pressed="false">Soirée</button>
         <button type="button" aria-pressed="false" data-ev>Événement</button>
       </div>
@@ -210,8 +208,8 @@ dt{color:var(--soft)}dd{margin:0;font-weight:600}
     <section>
       <h2>Horaires</h2>
       <dl>
-        <dt>Samedi au jeudi</dt><dd>12h – minuit ou 1h</dd>
-        <dt>Vendredi</dt><dd>15h – minuit ou 1h</dd>
+        <dt>Samedi au jeudi</dt><dd>11h30 – 1h du matin</dd>
+        <dt>Vendredi</dt><dd>16h – 1h du matin</dd>
         <dt>Réservations</dt><dd>Jusqu'à 23h30</dd>
       </dl>
     </section>
@@ -224,8 +222,8 @@ dt{color:var(--soft)}dd{margin:0;font-weight:600}
   // ===== Réglages du restaurant =====
   const WHATSAPP = "213556626706"; // 05 56 62 67 06 au format international (Algérie +213), sans + ni espaces
   // 0 = dimanche … 6 = samedi : [premier créneau, dernier créneau]
-  const SERVICES = {0:["12:00","23:30"],1:["12:00","23:30"],2:["12:00","23:30"],3:["12:00","23:30"],
-    4:["12:00","23:30"],5:["15:00","23:30"],6:["12:00","23:30"]};
+  const SERVICES = {0:["11:30","23:30"],1:["11:30","23:30"],2:["11:30","23:30"],3:["11:30","23:30"],
+    4:["11:30","23:30"],5:["16:00","23:30"],6:["11:30","23:30"]};
   const STEP = 30;
   // ==================================================================
 
@@ -249,7 +247,7 @@ dt{color:var(--soft)}dd{margin:0;font-weight:600}
   $("plus").addEventListener("click", () => setN(+$("n").value + 1));
   $("n").addEventListener("change", () => setN($("n").value));
 
-  // Pour quoi : repas / chicha / les deux
+  // Pour quoi : repas / soirée / événement
   const fr = $("for");
   fr.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
