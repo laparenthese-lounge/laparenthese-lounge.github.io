@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu de La Parenthèse</title>
+<meta name="claude:search" content="Carte du restaurant lounge La Parenthèse : entrées chaudes et froides, pâtes, riz, menu enfants, plats, grillades à la braise, desserts, mojitos et boissons, avec les prix en dinars. Fond noir chaud et titres dorés, onglets de catégories en haut et bouton pour réserver une table. Menu de restaurant, carte des plats.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root,:root[data-theme]{color-scheme:dark;--bg:#120c0a;--card:#1e1612;--ink:#f6ede2;--soft:#b9a690;--line:#3a2c20;--acc:#d9a75c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:radial-gradient(ellipse 80% 40% at 50% 0,#2a1d14,transparent 70%),var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:1000px;margin-inline:auto;padding-inline:max(5vw,16px)}
+header{text-align:center;padding-top:clamp(24px,4vw,44px)}
+header img{display:block;width:min(280px,66vw);height:auto;margin:0 auto}
+header h1{font:400 clamp(34px,6vw,48px)/1.05 "DM Serif Display",Georgia,serif;color:var(--acc);margin:18px 0 6px}
+header p{margin:0;color:var(--soft)}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;margin-top:20px;border-radius:999px;background:linear-gradient(#e8bf7a,#c48d42);color:#1a110b;font-weight:600;font-size:16px;text-decoration:none}
+nav{position:sticky;top:0;z-index:2;background:#120c0aee;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:28px}
+nav .scroll{display:flex;gap:8px;overflow-x:auto;padding-block:12px;scrollbar-width:none}
+nav .scroll::-webkit-scrollbar{display:none}
+nav a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+nav a.on{border-color:var(--acc);color:var(--acc)}
+main{padding-block:12px 40px}
+section{padding-top:28px}
+h2{font:400 clamp(28px,5vw,38px)/1.1 "DM Serif Display",Georgia,serif;color:var(--acc);margin:0 0 4px;display:flex;align-items:center;gap:16px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#d9a75c88,transparent)}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:8px 48px}
+h3{font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--soft);margin:18px 0 4px;text-transform:none}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid #2a201a}
+li b{font-weight:600}
+li .d{display:block;font-size:14px;color:var(--soft);margin-top:1px}
+li .dots{flex:1;border-bottom:1px dotted #4a3a2c;transform:translateY(-4px);min-width:16px}
+li .p{flex:none;color:var(--acc);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:14px;color:var(--soft);margin:10px 0 0}
+footer{text-align:center;padding:24px max(5vw,16px) 40px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .cta{margin:0 0 14px}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a href="../" aria-label="Accueil La Parenthèse"><img src="../logo.png" width="900" height="600" alt="La Parenthèse, restaurant lounge"></a>
+  <h1>La carte</h1>
+  <p>Prix en dinars algériens</p>
+  <a class="cta" href="../">Réserver une table</a>
+</header>
+
+<nav aria-label="Catégories"><div class="wrap scroll" id="nav"></div></nav>
+
+<main class="wrap" id="menu"></main>
+
+<footer>
+  <a class="cta" href="../">Réserver une table</a>
+  <p>La Parenthèse, restaurant lounge · 05 56 62 67 06</p>
+</footer>
+
+<script>
+{
+  // [nom, prix, description]
+  const MENU = [
+    {id:"entrees", t:"Entrées", g:[
+      ["Chaudes", [
+        ["Bourek","600","Poulet, viande ou poisson"],
+        ["Omelette","700","Thon, champignon ou fromage"],
+        ["Soupe du jour","700"],
+        ["Gratin poulet","1 000"],
+        ["Gratin viande","1 200"],
+        ["Camembert pané","1 300"],
+        ["Toast camembert fondu, fruits et miel","1 400"],
+        ["Gratin crevette","1 400"],
+        ["Crevette sautée à l'ail","1 800"],
+        ["Crevette tempura","2 000"],
+        ["Calamar frit","2 000"]]],
+      ["Froides", [
+        ["Salade variée","700","Fraîche, crudités de saison"],
+        ["Thon à la catalane","1 100","Thon, oignon, cornichons, tomate, olive noire"],
+        ["Salade Capresse","1 300","Tomate, mozzarella, sauce pesto, huile d'olive"],
+        ["Salade César","1 400","Poulet, parmesan, croûtons, sauce César"],
+        ["Bruschetta italienne","1 400","Tomate confite, mozzarella, balsamique"],
+        ["Salade feta","1 600"],
+        ["Burrata","1 600"],
+        ["Bruschetta avocat saumon fumé","1 800"]]]
+    ]},
+    {id:"pates", t:"Pâtes & riz", note:"Pâtes au choix : penne, spaghetti, linguine ou tagliatelle.", g:[
+      ["Pâtes, selon la sauce", [
+        ["Arrabbiata","900"],
+        ["4 fromages","1 400"],
+        ["Bolognaise","1 400"],
+        ["Poulet champignons à la crème","1 600"],
+        ["Saumon fumé","1 800"],
+        ["Crevette","2 200"],
+        ["Fruits de mer","2 600"]]],
+      ["Riz", [
+        ["Riz thaï","1 400"],
+        ["Risotto","1 800"]]]
+    ]},
+    {id:"plats", t:"Plats", g:[
+      ["Plats", [
+        ["Escalope à la crème","1 800"],
+        ["Poulet basquaise","2 000"],
+        ["Émincé de bœuf","2 400"],
+        ["Cordon bleu","2 600"],
+        ["Brochettes royales mixtes","2 600"],
+        ["Méchoui d'agneau","3 900"]]],
+      ["Menu enfants", [
+        ["Mini pizza & boisson","1 000"],
+        ["Chicken tender & boisson","1 100"],
+        ["Mozza steak & boisson","1 100"],
+        ["Bol de riz chicken & boisson","1 100"]]]
+    ]},
+    {id:"grillades", t:"Grillades", g:[
+      ["À la braise", [
+        ["Escalope de poulet","1 400"],
+        ["Cuisse de poulet marinée","1 600"],
+        ["Steak haché","1 800"],
+        ["Côtelettes grillées","2 600"],
+        ["Entrecôte","2 800"],
+        ["Noisette d'agneau","2 800"],
+        ["Filet de bœuf","3 200"],
+        ["Mix de grillade","3 600"],
+        ["T-bone steak","3 900"],
+        ["Poisson selon arrivage",""]]],
+      ["Sauces", [
+        ["Sauce poivre","400"],
+        ["Sauce champignons","400"],
+        ["Sauce demi-glace","400"],
+        ["Sauce bleue","400"]]]
+    ]},
+    {id:"desserts", t:"Desserts", g:[
+      ["Desserts", [
+        ["Tiramisu","700"],
+        ["Gâteaux au choix","700"],
+        ["Mousse au chocolat","700"],
+        ["Fondant au chocolat","1 000"],
+        ["Crème brûlée","1 000"]]],
+      ["Fruits", [
+        ["Salade de fruits","800"],
+        ["Fruits secs, petit modèle","900"],
+        ["Fruits secs, grand modèle","1 500"],
+        ["Assiette de fruits mini","1 500"],
+        ["Assiette de fruits moyenne","2 800"],
+        ["Assiette de fruits royale","4 500"]]]
+    ]},
+    {id:"boissons", t:"Boissons", g:[
+      ["Mojitos & mocktails", [
+        ["Mojito classic","700"],
+        ["Mojito red","800"],
+        ["Mojito blue","800"],
+        ["Mojito black","800"],
+        ["Mojito coco","900"],
+        ["Mojito energy (Red Bull)","1 400"],
+        ["Blue lagoon","800"],
+        ["Bora-Bora","800"],
+        ["Pink Lady","900"],
+        ["Piña Colada","900"],
+        ["Bleu Hawaï","900"]]],
+      ["Boissons fraîches", [
+        ["Bouteille d'eau, petit modèle","150"],
+        ["Eau pétillante","200"],
+        ["Bouteille d'eau, grand modèle","250"],
+        ["Soda canette","350"],
+        ["Eau pétillante + sirop au choix","400"],
+        ["Jus citron","600"],
+        ["Jus orange","700"],
+        ["Fruit de saison","800"],
+        ["Mix de fruits","900"]]],
+      ["Boissons chaudes", [
+        ["Thé maison","300"],
+        ["Americano","500"],
+        ["Espresso","500"],
+        ["Café au lait","500"],
+        ["Cortado","550"],
+        ["Cappuccino","600"]]]
+    ]}
+  ];
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const price = p => p ? esc(p).replace(" ","\u202f") + "\u00a0DA" : "Selon arrivage";
+
+  document.getElementById("nav").innerHTML = MENU.map(c => `<a href="#${c.id}">${esc(c.t)}</a>`).join("");
+  document.getElementById("menu").innerHTML = MENU.map(c => `
+    <section id="${c.id}">
+      <h2>${esc(c.t)}</h2>
+      ${c.note ? `<p class="note">${esc(c.note)}</p>` : ""}
+      <div class="groups">${c.g.map(([h, items]) => `
+        <div>
+          <h3>${esc(h)}</h3>
+          <ul>${items.map(([n, p, d]) => `
+            <li><span><b>${esc(n)}</b>${d ? `<span class="d">${esc(d)}</span>` : ""}</span><span class="dots"></span><span class="p">${price(p)}</span></li>`).join("")}
+          </ul>
+        </div>`).join("")}
+      </div>
+    </section>`).join("");
+
+  // Onglet actif selon la section visible
+  const links = [...document.querySelectorAll("#nav a")];
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => {
+      const on = a.getAttribute("href") === "#" + e.target.id;
+      a.classList.toggle("on", on);
+      if (on) a.scrollIntoView({block:"nearest", inline:"nearest"});
+    });
+  }), {rootMargin:"-30% 0px -60% 0px"});
+  document.querySelectorAll("main section").forEach(s => spy.observe(s));
+}
+</script>
+</body>
+</html>
