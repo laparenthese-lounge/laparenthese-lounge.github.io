@@ -123,9 +123,11 @@ dt{color:var(--soft)}dd{margin:0;font-weight:600}
       <div class="people" id="for" role="group" aria-labelledby="lf">
         <button type="button" aria-pressed="false">Repas</button>
         <button type="button" aria-pressed="false">Soirée</button>
+        <button type="button" aria-pressed="false" data-kar>Karaoké</button>
         <button type="button" aria-pressed="false">Match</button>
         <button type="button" aria-pressed="false" data-ev>Événement</button>
       </div>
+      <p class="hint" id="karHint" hidden></p>
       <div id="evBox" hidden style="margin-top:14px">
         <label for="ev">Type d'événement</label>
         <select id="ev">
@@ -249,6 +251,21 @@ dt{color:var(--soft)}dd{margin:0;font-weight:600}
   $("plus").addEventListener("click", () => setN(+$("n").value + 1));
   $("n").addEventListener("change", () => setN($("n").value));
 
+  // Karaoké : tous les jeudis, sauf le 31 décembre 2026 (Réveillon)
+  const isKar = v => !!v && parse(v).getDay() === 4 && v !== "2026-12-31";
+  const nextKar = () => {
+    const d = new Date();
+    if (d.getHours()*60 + d.getMinutes() + 60 > mins(SERVICES[4][1])) d.setDate(d.getDate()+1);
+    while (!isKar(ymd(d))) d.setDate(d.getDate()+1);
+    return ymd(d);
+  };
+  function karText() {
+    const on = fr.querySelector("[data-kar]").getAttribute("aria-pressed") === "true";
+    $("karHint").hidden = !on;
+    $("karHint").textContent = isKar($("date").value) ? "Soirée karaoké tous les jeudis. Date choisie : " + $("day").textContent.toLowerCase() + "."
+      : "Pas de karaoké à cette date : la soirée a lieu le jeudi.";
+  }
+
   // Pour quoi : repas / soirée / événement
   const fr = $("for");
   fr.addEventListener("click", e => {
@@ -256,6 +273,8 @@ dt{color:var(--soft)}dd{margin:0;font-weight:600}
     const on = b.getAttribute("aria-pressed") !== "true";
     fr.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", on && x===b));
     $("evBox").hidden = !(on && b.hasAttribute("data-ev"));
+    if (on && b.hasAttribute("data-kar") && !isKar($("date").value)) { $("date").value = nextKar(); onDate(); }
+    karText();
   });
   const zn = $("zone");
   zn.addEventListener("click", e => {
@@ -294,7 +313,7 @@ dt{color:var(--soft)}dd{margin:0;font-weight:600}
     $("day").textContent = v ? parse(v).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}).replace(/^./,c=>c.toUpperCase()) : "";
     $("chips").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", v === (b.dataset.d==="0" ? t : ymd(tm))));
   }
-  const onDate = () => { slots(); dayText(); };
+  const onDate = () => { slots(); dayText(); karText(); };
   $("date").addEventListener("change", onDate);
   $("date").addEventListener("input", onDate);
   $("chips").addEventListener("click", e => {
@@ -364,6 +383,7 @@ dt{color:var(--soft)}dd{margin:0;font-weight:600}
 
   // Arrivée depuis « Organiser mon événement »
   if (location.hash === "#evenement") fr.querySelector("[data-ev]").click();
+  if (location.hash === "#karaoke") fr.querySelector("[data-kar]").click();
   if (location.hash === "#match") [...fr.querySelectorAll("button")].find(b => b.textContent === "Match")?.click();
   // Arrivée depuis la page Réveillon : date, heure et remarque préremplies
   if (location.hash === "#reveillon" && new Date() < new Date(2027,0,1)) {
