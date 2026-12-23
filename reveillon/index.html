@@ -30,7 +30,8 @@ p{margin:0}
 @media(max-width:520px){.tn .h{display:none}.brand{font-size:21px}}
 main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start;padding-block:24px 64px}
 .poster{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--line)}
-.posters{display:grid;gap:20px}
+@media(min-width:761px){.posters{position:sticky;top:24px}}
+#menu+.poster{margin:16px 0 20px}
 .slogan{font-style:italic;margin-top:8px}
 .when{font-size:20px;font-weight:600;margin-top:10px}
 .price{font:400 clamp(32px,4vw,42px)/1.1 "DM Serif Display",Georgia,serif;margin-top:22px}
@@ -42,7 +43,7 @@ li{padding:12px 0;border-bottom:1px solid var(--line)}
 li b{display:block;color:var(--acc);font-weight:600}
 [hidden]{display:none!important}
 footer{border-top:1px solid var(--line);padding-block:24px;font-size:15px;color:var(--soft);text-align:center}
-@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}.txt{order:-1}.btn{width:100%}}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}main{padding-top:8px}.btn{width:100%}}
 </style>
 </head>
 <body>
@@ -58,7 +59,6 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:15px;color:
 <main class="w">
   <div class="posters">
     <img class="poster" src="affiche.jpg" width="1122" height="1402" alt="Affiche du Réveillon du Nouvel An à La Parenthèse, avec Zak, Omar Khiter au saxophone et Asma Touhami">
-    <img class="poster" src="menu.jpg" width="1092" height="1440" loading="lazy" alt="Affiche du menu du Réveillon, détaillé en texte sur cette page">
   </div>
   <div class="txt">
     <h1>Réveillon du Nouvel An</h1>
@@ -76,6 +76,7 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:15px;color:
     <p class="when" id="over" hidden>Cette soirée est passée. Merci et bonne année !</p>
 
     <h2 id="menu">Le menu</h2>
+    <img class="poster" src="menu.jpg" width="1092" height="1440" loading="lazy" alt="Affiche du menu du Réveillon, détaillé en texte sur cette page">
     <ul>
       <li><b>Le premier éclat de la nuit</b>Cocktail de bienvenue</li>
       <li><b>Les premières lueurs</b>Soupe à l'oignon · Fraîcheur de crudités de saison, avocat et saumon</li>
