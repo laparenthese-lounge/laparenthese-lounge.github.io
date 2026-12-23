@@ -100,6 +100,7 @@ dt{color:var(--soft)}dd{margin:0;font-weight:600}
         </div>
         <input type="date" id="date" required>
         <p class="day" id="day"></p>
+        <p class="hint" id="special"></p>
         <p class="err" id="eDate"></p>
       </div>
       <div>
@@ -228,6 +229,8 @@ dt{color:var(--soft)}dd{margin:0;font-weight:600}
   // 0 = dimanche … 6 = samedi : [premier créneau, dernier créneau]
   const SERVICES = {0:["11:30","23:30"],1:["11:30","23:30"],2:["11:30","23:30"],3:["11:30","23:30"],
     4:["11:30","23:30"],5:["16:00","23:30"],6:["11:30","23:30"]};
+  // Jours particuliers : horaires et message affiché sous la date
+  const SPECIAL = {"2026-12-24":{h:["21:00","23:30"],txt:"Ouverture à 21h ce jour-là (événement privé en journée)."}};
   const STEP = 30;
   // ==================================================================
 
@@ -289,7 +292,7 @@ dt{color:var(--soft)}dd{margin:0;font-weight:600}
     const sel = $("time"), v = $("date").value;
     $("eDate").textContent = "";
     if (!v) { sel.innerHTML = `<option value="">Choisissez d'abord une date</option>`; return; }
-    const d = parse(v), svc = SERVICES[d.getDay()];
+    const d = parse(v), svc = SPECIAL[v]?.h || SERVICES[d.getDay()];
     if (!svc) {
       sel.innerHTML = `<option value="">Fermé ce jour-là</option>`;
       $("eDate").textContent = "Nous sommes fermés le " + DAYS[d.getDay()] + ".";
@@ -311,6 +314,7 @@ dt{color:var(--soft)}dd{margin:0;font-weight:600}
   function dayText() {
     const v = $("date").value, t = ymd(new Date()), tm = new Date(); tm.setDate(tm.getDate()+1);
     $("day").textContent = v ? parse(v).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}).replace(/^./,c=>c.toUpperCase()) : "";
+    $("special").textContent = SPECIAL[v]?.txt || "";
     $("chips").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", v === (b.dataset.d==="0" ? t : ymd(tm))));
   }
   const onDate = () => { slots(); dayText(); karText(); };

@@ -352,13 +352,17 @@ footer a:hover{color:var(--acc)}
   // Horaires : [ouverture, fermeture affichée] par jour (0 = dimanche)
   // Heure d'ouverture en minutes (11h30 = 690, 16h = 960) ; fermeture à 1h du matin
   const OPEN = {0:690,1:690,2:690,3:690,4:690,5:960,6:690};
-  const now = new Date(), d = now.getDay(), m = now.getHours()*60 + now.getMinutes();
+  const now = new Date(), d = now.getDay();
+  // Jeudi 24 décembre 2026 : événement privé en journée, ouverture à 21h
+  const special = now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() === 24;
+  if (special) OPEN[4] = 1260;
+  const m = now.getHours()*60 + now.getMinutes();
   const days = ["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
   const hTxt = x => Math.floor(x/60) + "h" + (x%60 ? String(x%60).padStart(2,"0") : "");
   const isOpen = m >= OPEN[d] || m < 60;
   document.getElementById("todayH").textContent = isOpen ? "Ouvert maintenant" : "Ouvre aujourd'hui à " + hTxt(OPEN[d]);
   document.getElementById("todayH").classList.toggle("open", isOpen);
-  document.getElementById("todayS").textContent = days[d] + " : " + hTxt(OPEN[d]) + " – 1h du matin";
+  document.getElementById("todayS").textContent = days[d] + " : " + hTxt(OPEN[d]) + " – 1h du matin" + (special ? " · événement privé en journée" : "");
   document.querySelectorAll("#hrs [data-d]").forEach(e => { if (e.dataset.d.split(",").includes(String(d))) e.classList.add("today"); });
   document.getElementById("y").textContent = now.getFullYear();
   document.getElementById("nye").hidden = now >= new Date(2027,0,1);
