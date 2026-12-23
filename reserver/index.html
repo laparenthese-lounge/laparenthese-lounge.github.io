@@ -230,7 +230,7 @@ dt{color:var(--soft)}dd{margin:0;font-weight:600}
   const SERVICES = {0:["11:30","23:30"],1:["11:30","23:30"],2:["11:30","23:30"],3:["11:30","23:30"],
     4:["11:30","23:30"],5:["16:00","23:30"],6:["11:30","23:30"]};
   // Jours particuliers : horaires et message affiché sous la date
-  const SPECIAL = {"2026-12-24":{h:["21:00","23:30"],txt:"Ouverture à 21h ce jour-là (événement privé en journée)."}};
+  const SPECIAL = {"2026-12-24":{h:["21:00","23:30"],txt:"Ouverture à 21h ce jour-là (événement privé en journée). Karaoké à 22h."}};
   const STEP = 30;
   // ==================================================================
 
@@ -265,7 +265,7 @@ dt{color:var(--soft)}dd{margin:0;font-weight:600}
   function karText() {
     const on = fr.querySelector("[data-kar]").getAttribute("aria-pressed") === "true";
     $("karHint").hidden = !on;
-    $("karHint").textContent = isKar($("date").value) ? "Soirée karaoké tous les jeudis. Date choisie : " + $("day").textContent.toLowerCase() + "."
+    $("karHint").textContent = isKar($("date").value) ? "Soirée karaoké tous les jeudis dès 22h. Date choisie : " + $("day").textContent.toLowerCase() + "."
       : "Pas de karaoké à cette date : la soirée a lieu le jeudi.";
   }
 
