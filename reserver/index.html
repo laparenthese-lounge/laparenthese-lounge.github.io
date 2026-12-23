@@ -365,6 +365,13 @@ dt{color:var(--soft)}dd{margin:0;font-weight:600}
   // Arrivée depuis « Organiser mon événement »
   if (location.hash === "#evenement") fr.querySelector("[data-ev]").click();
   if (location.hash === "#match") [...fr.querySelectorAll("button")].find(b => b.textContent === "Match")?.click();
+  // Arrivée depuis la page Réveillon : date, heure et remarque préremplies
+  if (location.hash === "#reveillon" && new Date() < new Date(2027,0,1)) {
+    $("date").value = "2026-12-31"; onDate();
+    if ($("time").querySelector('option[value="20:00"]')) $("time").value = "20:00";
+    [...fr.querySelectorAll("button")].find(b => b.textContent === "Soirée")?.click();
+    $("note").value = "Réveillon 2027";
+  }
   if (location.hash === "#soiree") [...fr.querySelectorAll("button")].find(b => b.textContent === "Soirée")?.click();
 }
 </script>
