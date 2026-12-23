@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Réveillon 2027 à La Parenthèse</title>
+<title>Réveillon du Nouvel An à La Parenthèse</title>
 <meta name="description" content="Réveillon du 31 décembre à La Parenthèse, Hydra (Alger) : dîner de fête et musique live dès 20h. 12 000 DA par personne. Réservations : 05 56 62 67 06.">
-<meta property="og:title" content="Réveillon 2027 à La Parenthèse, Hydra">
+<meta property="og:title" content="Réveillon du Nouvel An à La Parenthèse, Hydra">
 <meta property="og:description" content="Jeudi 31 décembre, dès 20h. Dîner de fête et musique live. 12 000 DA par personne.">
 <meta property="og:image" content="https://laparenthese-lounge.github.io/reveillon/affiche.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,6 +30,8 @@ p{margin:0}
 @media(max-width:520px){.tn .h{display:none}.brand{font-size:21px}}
 main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start;padding-block:24px 64px}
 .poster{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--line)}
+.posters{display:grid;gap:20px}
+.slogan{font-style:italic;margin-top:8px}
 .when{font-size:20px;font-weight:600;margin-top:10px}
 .price{font:400 clamp(32px,4vw,42px)/1.1 "DM Serif Display",Georgia,serif;margin-top:22px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
@@ -54,13 +56,18 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:15px;color:
 </div>
 
 <main class="w">
-  <img class="poster" src="affiche.jpg" width="1092" height="1440" alt="Affiche du Réveillon 2027 à La Parenthèse, avec Zak, Omar Khiter et Asma Touhami">
+  <div class="posters">
+    <img class="poster" src="affiche.jpg" width="1122" height="1402" alt="Affiche du Réveillon du Nouvel An à La Parenthèse, avec Zak, Omar Khiter au saxophone et Asma Touhami">
+    <img class="poster" src="menu.jpg" width="1092" height="1440" loading="lazy" alt="Affiche du menu du Réveillon, détaillé en texte sur cette page">
+  </div>
   <div class="txt">
-    <h1>Réveillon 2027</h1>
+    <h1>Réveillon du Nouvel An</h1>
+    <p class="soft slogan">Une nuit d'étoiles pour tourner la page de l'année</p>
     <p class="when">Jeudi 31 décembre, à partir de 20h</p>
     <p class="soft">Hydra, Alger</p>
     <p class="price">12 000 DA par personne</p>
     <p class="soft">Menu enfant à partir de 5 000 DA</p>
+    <p class="soft">Places limitées</p>
     <div class="cta" id="cta">
       <a class="btn gold" href="../reserver/index.html#reveillon">Réserver pour le 31</a>
       <a class="btn" href="tel:+213556626706">Appeler · 05 56 62 67 06</a>
